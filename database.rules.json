@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "liveCanvas": {
+      "$coupleId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$partnerId": {
+          "currentStroke": {
+            ".write": "auth.uid === $partnerId"
+          },
+          "strokes": {
+            ".write": "auth.uid === $partnerId"
+          },
+          "isDrawing": {
+            ".write": "auth.uid === $partnerId"
+          }
+        },
+        "canvasState": {
+          ".write": "auth != null"
+        },
+        "mode": {
+          ".write": "auth != null"
+        }
+      }
+    },
+    "wallpaperOverlay": {
+      "$coupleId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "presence": {
+      "$userId": {
+        ".read": "auth != null",
+        ".write": "auth.uid === $userId"
+      }
+    }
+  }
+}
